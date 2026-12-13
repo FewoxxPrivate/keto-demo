@@ -3,10 +3,10 @@
   <div class="story" id="story">
     <button class="skip" data-a="onb-skip">Überspringen</button>
     <section class="scene s1" data-scene="1"><div class="pin">
-      <div class="kicker" data-fx="k1">Neu: ${m(N)}</div>
+      <div class="kicker" data-fx="k1">${m(Vt)}</div>
       <div class="wm" aria-label="${m(N)}"><span class="l" data-fx="wl">Ket</span><span class="orb" data-fx="orb"><span class="halo"></span>${ft(100,"orb")}</span><span class="r" data-fx="wr">n</span></div>
       <h1 class="hl1" data-fx="h1">Schalt um.<br><span class="grad">Auf Antrieb.</span></h1>
-      <p class="lead" data-fx="lead">${m(Vt)}: Netto-Carbs auf das Gramm genau, Gewicht mit klarer Prognose – und jede Menge Rückenwind.</p>
+      <p class="lead" data-fx="lead">Netto-Carbs auf das Gramm genau, Gewicht mit klarer Prognose – und jede Menge Rückenwind.</p>
       <div class="scroll-hint" data-fx="hint"><i></i>Scrollen</div>
     </div></section>
     <section class="scene s2" data-scene="2"><div class="pin">
