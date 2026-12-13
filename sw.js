@@ -1,5 +1,5 @@
 /* KetOn Demo: erst Netz (am Browser-Cache vorbei), bei Funkloch die zuletzt geladene Version. Cache-Name bei jeder Veröffentlichung hochzählen. */
-const C = "keton-v16";
+const C = "keton-v17";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== C).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {
