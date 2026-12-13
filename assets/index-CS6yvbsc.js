@@ -233,7 +233,7 @@
     <svg viewBox="0 0 ${n} ${s}" style="width:100%"><defs><linearGradient id="gm" x1="0" x2="1"><stop offset="0" style="stop-color:var(--pri)"/><stop offset="1" style="stop-color:var(--acc)"/></linearGradient></defs>
     <polyline fill="none" stroke="url(#gm)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${r.map(d=>d.join(",")).join(" ")}"/>
     ${r.map(d=>`<circle cx="${d[0]}" cy="${d[1]}" r="2.5" fill="var(--acc)"/>`).join("")}</svg></div>`}k("pr-range",e=>{O.range=Number(e.dataset.v),F()});k("pr-scen",e=>{O.scen=e.dataset.v,F()});R("pr-norm",e=>{O.normalLen=Number(e.value),e._t&&clearTimeout(e._t),e._t=setTimeout(F,150)});let Ge=null;R("pr-wish",e=>{O.wish=Number(e.value),(!Ge||Ge.length<365)&&(Ge=ta(365));const t=Ge[O.wish-1],a=B("#wishD"),n=B("#wishV");a&&(a.textContent=J(t.d,{weekday:"short",day:"numeric",month:"long",year:"numeric"})),n&&(n.textContent=`etwa ${$(Math.floor(t.lo))}–${$(Math.ceil(t.hi))} kg`),e.matches(":not(:active)")&&window._wt==null});k("w-del",e=>{l.weights=l.weights.filter(t=>t.d!==e.dataset.d),M(),F()});k("demo-data",()=>{It(),T("Beispieldaten geladen: 3 Wochen Keto."),F()});k("w-add",()=>{const e=prompt("Gewicht heute in kg",""),t=Number(String(e||"").replace(",","."));t>30&&t<300&&(Zt(t),T(`${$(t)} kg gespeichert.`),F())});const nn=e=>e==="gruen"?"g":e==="gelb"?"y":"r",se=(e,t,a,n)=>`<div class="khero" style="--c:${n}"><div class="kb">${e}</div><div><b>${t}</b><span>${a}</span></div></div>`,K=(e,t,a,n)=>`<div class="rule" style="--c:${t}"><span class="big2" style="color:${t}">${e}</span><span><b>${a}</b><br>${n}</span></div>`,Te=e=>`<div class="ksteps">${e.map(([t,a,n,s])=>`<div class="ks" style="--c:${s||"var(--pri)"}"><i></i><div><span class="kk">${t}</span><b>${a}</b><p>${n}</p></div></div>`).join("")}</div>`,sn=e=>`<div class="kstats">${e.map(([t,a,n])=>`<div><b>${t}<small>${a}</small></b><span>${n}</span></div>`).join("")}</div>`,st=e=>`<div class="ktiles">${e.map(([t,a,n])=>`<div style="--c:${n}"><span>${t}</span><b>${a}</b></div>`).join("")}</div>`,Ft=(e,t)=>`<div class="kbars">${e.map(([a,n,s,r])=>`<div><span class="kl">${a}</span><div class="kt"><i style="width:${n/t*100}%;background:${r}"></i></div><b>${s}</b></div>`).join("")}</div>`,W="var(--g)",D="var(--y)",X="var(--r)",ue="#38bdf8",Se="var(--pri)",aa=[{id:"flu",e:"🧂",t:"Die ersten Tage",s:"Keto-Grippe vermeiden: Wasser, Salz, Elektrolyte",c:"#38bdf8",wide:!0,body:()=>`
-    ${se("2–5","Tage können zäh sein","Das ist Wasser- und Salzverlust beim Umschalten – kein Rückschritt.",ue)}
+    ${se("2–5<small>Tage</small>","können zäh sein","Das ist Wasser- und Salzverlust beim Umschalten – kein Rückschritt.",ue)}
     <h3>Was im Körper passiert</h3>
     ${Te([["1","Die Zuckerspeicher leeren sich","Ohne Kohlenhydrate holt sich dein Körper den Zucker aus seinen Speichern (Glykogen) in Leber und Muskeln.",ue],["2","Mit ihnen geht Wasser","An jedem Gramm Glykogen hängen rund 3 g Wasser. Darum zeigt die Waage in Woche 1 oft 1–2 kg weniger.",ue],["3","Mit dem Wasser gehen Salze","Natrium, Kalium und Magnesium werden mit ausgespült. Bei niedrigem Insulin gibt die Niere zusätzlich mehr Natrium ab.",D],["4","Das spürst du als Keto-Grippe","Kopfschmerz, Müdigkeit, Schwindel, Wadenkrämpfe. Fehlen die Salze, fühlt es sich an wie ein leichter Infekt.",X]])}
     <h3>Was hilft: Elektrolyte von Anfang an</h3>
@@ -245,7 +245,7 @@
     <div class="warnbox y">Mehr Salz ist nicht für alle gut: Bei Bluthochdruck, Herz- oder Nierenerkrankung oder wenn du entwässernde Tabletten nimmst, sprich vorher mit deiner Ärztin oder deinem Arzt.</div>
     <h3>So läuft es meistens</h3>
     ${Te([["Tag 1–2","Noch alles normal","Die Speicher sind noch gefüllt.",W],["Tag 2–5","Die zähe Phase","Jetzt zählen Salz und Trinken am meisten.",D],["ab Woche 2","Jetzt läuft's","Viele merken mehr Energie und weniger Heißhunger.",W]])}`},{id:"antrieb",e:"⚡",t:"Weniger Zucker, mehr Schwung",s:"Was viele nach 2 Wochen erleben",c:"var(--acc)",body:()=>`
-    ${se("2","Wochen bis zum Unterschied","So lange dauert es bei vielen, bis der Körper umgestellt hat.","var(--acc)")}
+    ${se("2<small>Wochen</small>","bis zum Unterschied","So lange dauert es bei vielen, bis der Körper umgestellt hat.","var(--acc)")}
     <h3>Was sich ändert</h3>
     ${K("⚡",Se,"Energie über den Tag","Ohne Zucker-Spitzen kein Leistungsloch am Nachmittag.")}
     ${K("🍫",W,"Weniger Heißhunger","Der Blutzucker fällt nicht mehr plötzlich ab – das Verlangen nach Süßem lässt nach.")}
@@ -262,7 +262,7 @@
     <h3>Alle Stoffe</h3>
     <table class="t"><tr><th>Stoff</th><th>zählt</th><th>Warum</th></tr>${He.map(e=>`<tr><td><span class="pill ${nn(e.ampel)}" style="padding:1px 7px">${m(e.name)}</span>${e.e?`<div class="tiny muted">${m(e.e)}</div>`:""}</td><td><b>${Math.round(Me(e.id)*100)} %</b></td><td class="small">${m(e.why)}${e.warn?`<div class="tiny muted">${m(e.warn)}</div>`:""}</td></tr>`).join("")}</table>
     <p class="note">Maltit: Kristallines Maltit wirkt zu rund 40 % auf den Blutzucker, höchstens 52 %. 50 % ist deshalb der genauere Wert. Maltitsirup zählt immer voll.</p>`},{id:"etikett",e:"🏷️",t:"Etiketten lesen",s:"Die EU-Regel in 30 Sekunden",c:"var(--pri)",body:()=>`
-    ${se("30","Sekunden pro Etikett","Drei Zeilen reichen: Kohlenhydrate, mehrwertige Alkohole, Zutaten.",Se)}
+    ${se("30<small>Sek.</small>","pro Etikett","Drei Zeilen reichen: Kohlenhydrate, mehrwertige Alkohole, Zutaten.",Se)}
     <h3>So rechnest du</h3>
     <div class="formula steps" style="max-width:none;margin:0 0 6px">
       <div><span>Kohlenhydrate</span><b>45 g</b></div><div><span>davon mehrwertige Alkohole (Maltit) raus</span><b>− 38 g</b></div>
@@ -273,7 +273,7 @@
     ${K("!",X,"Keine Polyol-Zeile? Dann alles voll","Nennt die Zutatenliste Maltit & Co., die Tabelle aber nichts, zählt "+N+" alles voll.")}
     <h3>Worte, die nichts heißen</h3>
     ${st([["„Zuckerfrei“","höchstens 0,5 g Zucker – Stärke und Polyole können drin sein",D],["„Ohne Zuckerzusatz“","Milch- und Fruchtzucker sind trotzdem erlaubt",D],["„Keto“ / „Low Carb“","nicht geschützt – immer die Tabelle lesen",X]])}`},{id:"alkohol",e:"🍷",t:"Alkohol",s:"Was zählt – und was bremst",c:"#a78bfa",body:()=>`
-    ${se("7","kcal pro Gramm Alkohol","Zählt in "+N+" als eigener Wert, nicht als Kohlenhydrat.","#a78bfa")}
+    ${se("7<small>kcal</small>","pro Gramm Alkohol","Zählt in "+N+" als eigener Wert, nicht als Kohlenhydrat.","#a78bfa")}
     ${K("⏸",D,"Fettverbrennung pausiert","Solange dein Körper Alkohol abbaut, verbrennt er kaum Fett – nach 24 g Alkohol in einer Studie um rund drei Viertel weniger.")}
     ${K("🍺",X,"Größte Falle: alkoholfreies Bier","Der Zucker wird nicht vergoren – 0,5 l haben 20–30 g Netto-Carbs.")}
     ${K("🥂",W,"Am besten: trocken und klar","Trockener Wein, Sekt brut, klare Schnäpse mit Zero-Mixer.")}
@@ -285,7 +285,7 @@
     <h3>Zucker hat viele Namen</h3>
     <div class="amp" style="justify-content:flex-start">${["Dextrose","Glukosesirup","Maltodextrin","Malzextrakt","Milchzucker","Fruchtsaftkonzentrat","Invertzucker"].map(e=>`<span class="pill r">${e}</span>`).join("")}</div>
     <p>Steht einer davon weit vorn in der Zutatenliste: Finger weg oder genau rechnen. <b>Light-Produkte</b>: Fett raus, oft Stärke und Zucker rein.</p>`},{id:"wasser",e:"💧",t:"Waage & Wasser",s:"Warum die Zahl springt",c:"#22d3ee",body:()=>`
-    ${se("±1","kg am Tag sind normal","Die Waage misst Wasser, Darminhalt und Fett zusammen. Entscheidend ist der Trend.","#22d3ee")}
+    ${se("±1<small>kg</small>","am Tag sind normal","Die Waage misst Wasser, Darminhalt und Fett zusammen. Entscheidend ist der Trend.","#22d3ee")}
     ${sn([["≈ 3"," g","Wasser hängen an jedem Gramm Glykogen"],["1–2"," kg","Wasser in den Speichern"],["1×","","täglich wiegen, immer morgens"]])}
     <h3>Was dich erwartet</h3>
     ${Te([["Woche 1","Schnell 1–3 kg weniger","Ein guter Teil davon ist Wasser aus den Speichern – der Umbau läuft.",ue],["Woche 2–3","Der Trend darf kurz stehen","Der Körper stellt sich ein. Normal, kein Grund aufzugeben.",D],["danach","Stetig nach unten","Langsamer als in Woche 1, dafür fast nur Fett.",W],["Übergang","+1–2 kg in ein paar Tagen","Die Speicher füllen sich wieder mit Wasser. Kein Fett – genau so geplant.",ue]])}
@@ -293,13 +293,13 @@
     ${K("☀",Se,"Morgens, gleiche Routine","Nach der Toilette, vor dem Frühstück, gleiche Waage, wenig Kleidung.")}
     ${K("📈",W,"Dem Trend vertrauen",""+N+" zeigt den Trend groß und den Tageswert klein. Ein Ausreißer verschiebt ihn kaum.")}
     ${K("🧂",D,"Was die Zahl kurz nach oben treibt","Salziges Essen, mehr Kohlenhydrate, Muskelkater nach Sport, Zyklus, Verdauung.")}`},{id:"uebergang",e:"🌉",t:"Nach dem Keto-Monat",s:"Ohne Jo-Jo zurück in den Alltag",c:"var(--pri)",body:()=>`
-    ${se("14","Tage Übergang","Der Jo-Jo-Effekt kommt, wenn man nach der Diät einfach wieder isst wie vorher. Der Übergang verhindert das.",Se)}
+    ${se("14<small>Tage</small>","Übergang","Der Jo-Jo-Effekt kommt, wenn man nach der Diät einfach wieder isst wie vorher. Der Übergang verhindert das.",Se)}
     <h3>Der Plan in vier Schritten</h3>
     ${Te([["1","So viel essen, wie du verbrauchst","Kein Defizit mehr, aber auch nicht mehr als dein Bedarf. "+N+" zeigt dir die Zahl auf „Heute“.",Se],["2","Kohlenhydrate in Stufen zurück","Nicht alles auf einmal, sondern über 14 Tage – so merkst du, was dir guttut.",D],["3","Plus 1–2 kg Wasser einplanen","Die Speicher füllen sich wieder. Das ist kein Fett und geht nicht weiter hoch.",ue],["4","Dich weiter täglich wiegen","Der Trend zeigt früh, ob das Gewicht hält. Steigt er über 1–2 Wochen, nimmst du etwas zurück.",W]])}
     <h3>Die Kohlenhydrat-Stufen</h3>
     ${Ft([["Tag 1–3",45,"45 g",W],["Tag 4–6",70,"70 g",W],["Tag 7–10",95,"95 g",D],["Tag 11–14",135,"135 g",D]],135)}
     ${st([["45 g","mehr Gemüse, Beeren, Naturjoghurt",W],["70 g","Obst, etwas Hülsenfrüchte",W],["95 g","Kartoffeln, Haferflocken, Vollkornbrot",D],["135 g","2 Portionen Stärke am Tag",D]])}`},{id:"tiere",e:"🐕",t:"Haustiere & Xylit",s:"Wichtig, wenn ein Hund zu Besuch kommt",c:"var(--r)",body:()=>`
-    ${se("0,1","g Xylit pro kg Hund","können schon gefährlich werden. Ein Kaugummi kann für einen kleinen Hund reichen.",X)}
+    ${se("0,1<small>g</small>","Xylit pro kg Hund","können schon gefährlich werden. Ein Kaugummi kann für einen kleinen Hund reichen.",X)}
     <div class="warnbox r"><b>Xylit (Birkenzucker) ist für Hunde gefährlich.</b> Ab etwa 0,1 g pro kg Körpergewicht kann der Blutzucker gefährlich fallen, ab etwa 0,5 g/kg droht bei manchen Hunden Leberversagen. Im Notfall sofort zum Tierarzt.</div>
     ${K("🐈",D,"Katzen","Bisher sind keine Vergiftungen bekannt; die Daten sind aber dünn. Also auch hier: nicht verfüttern.")}
     ${K("✓",W,"Erythrit, Stevia, Sucralose","Nach bisherigem Wissen für Hunde und Katzen nicht giftig.")}
