@@ -1,8 +1,9 @@
-/* KetOn Demo: erst Netz, bei Funkloch die zuletzt geladene Version. Cache-Name bei jeder Veröffentlichung hochzählen. */
-const C = "keton-v9";
+/* KetOn Demo: erst Netz (am Browser-Cache vorbei), bei Funkloch die zuletzt geladene Version. Cache-Name bei jeder Veröffentlichung hochzählen. */
+const C = "keton-v10";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== C).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then((r) => { const c = r.clone(); caches.open(C).then((x) => x.put(e.request, c)); return r; }).catch(() => caches.match(e.request, { ignoreSearch: true })));
+  // GitHub Pages schickt max-age=600: ohne "no-cache" bekäme man bis zu 10 Minuten die alte Seite
+  e.respondWith(fetch(e.request, { cache: "no-cache" }).then((r) => { const c = r.clone(); caches.open(C).then((x) => x.put(e.request, c)); return r; }).catch(() => caches.match(e.request, { ignoreSearch: true })));
 });
