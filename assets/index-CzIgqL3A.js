@@ -271,8 +271,9 @@
     ${K("✓",W,"Ballaststoffe sind schon raus","Auf EU-Etiketten nicht noch einmal abziehen – sonst rechnest du dir die Werte schön.")}
     ${K("🔎",D,"Polyole stecken in den Kohlenhydraten","„davon mehrwertige Alkohole“. Welche es sind, steht in der Zutatenliste.")}
     ${K("!",X,"Keine Polyol-Zeile? Dann alles voll","Nennt die Zutatenliste Maltit & Co., die Tabelle aber nichts, zählt "+N+" alles voll.")}
-    <h3>Worte, die nichts heißen</h3>
-    ${st([["„Zuckerfrei“","höchstens 0,5 g Zucker – Stärke und Polyole können drin sein",D],["„Ohne Zuckerzusatz“","Milch- und Fruchtzucker sind trotzdem erlaubt",D],["„Keto“ / „Low Carb“","nicht geschützt – immer die Tabelle lesen",X]])}`},{id:"alkohol",e:"🍷",t:"Alkohol",s:"Was zählt – und was bremst",c:"#a78bfa",body:()=>`
+    <h3>Werbeworte: genau hinschauen</h3>
+    ${st([["„Zuckerfrei“","höchstens 0,5 g Zucker pro 100 g – Stärke und Polyole können trotzdem enthalten sein",D],["„Ohne Zuckerzusatz“","nur nichts zugesetzt – Milch- oder Fruchtzucker können trotzdem enthalten sein",D],["„Keto“ / „Low Carb“","nicht geschützt – kann alles Mögliche bedeuten",X]])}
+    <div class="warnbox y"><b>Darum immer die Nährwerttabelle lesen</b>, nicht die Vorderseite der Packung.</div>`},{id:"alkohol",e:"🍷",t:"Alkohol",s:"Was zählt – und was bremst",c:"#a78bfa",body:()=>`
     ${se("7<small>kcal</small>","pro Gramm Alkohol","Zählt in "+N+" als eigener Wert, nicht als Kohlenhydrat.","#a78bfa")}
     ${K("⏸",D,"Fettverbrennung pausiert","Solange dein Körper Alkohol abbaut, verbrennt er kaum Fett – nach 24 g Alkohol in einer Studie um rund drei Viertel weniger.")}
     ${K("🍺",X,"Größte Falle: alkoholfreies Bier","Der Zucker wird nicht vergoren – 0,5 l haben 20–30 g Netto-Carbs.")}
