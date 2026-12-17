@@ -1,6 +1,6 @@
 /* KetOn Demo: erst Netz (am Browser-Cache vorbei), bei Funkloch die zuletzt geladene Version. Cache-Name bei jeder Veröffentlichung hochzählen.
    Läuft unter /keto-demo/neu/ neben der alten Demo: nur eigene Caches löschen. */
-const C = "keton-neu-v22";
+const C = "keton-neu-v24";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("keton-neu-") && k !== C).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {
