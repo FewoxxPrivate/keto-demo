@@ -10,11 +10,17 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="KetOn">
 <meta name="theme-color" content="#F6F0E5">
+<script>
+// Grundfarbe setzen, bevor die App geladen ist, sonst blitzt es nachts weiß auf. Logik wie designFrom() in state.ts.
+(function(){var d={};try{d=(JSON.parse(localStorage.getItem("keton-neu-v1"))||{}).design||{}}catch(e){}
+var m=d.mode||(d.v===2&&d.welcome==="dunkel"?"dunkel":"auto"),n=m==="dunkel"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);
+var c=n?"#16130F":"#F6F0E5",h=document.documentElement;h.style.setProperty("--bg",c);h.style.background=c;h.style.colorScheme=n?"dark":"light"})();
+</script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-180.png">
-  <script type="module" crossorigin src="./assets/index-cyCWQwBa.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-RIpZWeGK.css">
+  <script type="module" crossorigin src="./assets/index-F_2r3SuO.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DS8Z4UoN.css">
 </head>
 <body>
 <div class="stage">
